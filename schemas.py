@@ -7,7 +7,19 @@ class UserBase(BaseModel):
     email: EmailStr = Field(max_length=120)
 
 class UserCreate(UserBase):
-    pass
+    password:str = Field(min_length=8)
+
+
+class UserPublicResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True) # setting that lets a model read data from object attributes (obj.attr) instead of only dictionaries (obj["attr"])
+
+    id: int
+    username: str
+    image_file: str | None
+    image_path: str
+
+class UserPrivateResponse(UserPublicResponse):
+    email: EmailStr
 
 
 class UserUpdate(UserBase):
@@ -15,12 +27,10 @@ class UserUpdate(UserBase):
     email: EmailStr | None = Field(default=None, max_length=120)
     image_file: str | None = Field(default=None, min_length=1, max_length=200)
 
-class UserResponse(UserBase):
-    model_config = ConfigDict(from_attributes=True) # setting that lets a model read data from object attributes (obj.attr) instead of only dictionaries (obj["attr"])
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
-    id: int
-    image_file: str | None
-    image_path: str
 
 class PostBase(BaseModel):
     title: str = Field(min_length=1, max_length=100) 
@@ -42,5 +52,5 @@ class PostResponse(PostBase):
     id: int
     user_id:int
     date_posted: datetime
-    author: UserResponse
+    author: UserPublicResponse
 
