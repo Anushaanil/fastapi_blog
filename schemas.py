@@ -25,7 +25,6 @@ class UserPrivateResponse(UserPublicResponse):
 class UserUpdate(UserBase):
     username: str | None = Field(default=None, min_length=1, max_length=50)
     email: EmailStr | None = Field(default=None, max_length=120)
-    image_file: str | None = Field(default=None, min_length=1, max_length=200)
 
 class Token(BaseModel):
     access_token: str
@@ -38,7 +37,7 @@ class PostBase(BaseModel):
 
 
 class PostCreate(PostBase):
-    user_id: int # temp
+    pass
 
 
 class PostUpdate(PostBase):
